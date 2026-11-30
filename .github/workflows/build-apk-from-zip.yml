@@ -1,0 +1,64 @@
+# SMFTA AI Pro — Debug APK build from the v5 ZIP in this repo
+name: Build Debug APK from v5 ZIP
+
+on:
+  push:
+    branches: [main]
+    paths:
+      - "codebase-revival-updated-2026-11-30-v5.zip"
+      - ".github/workflows/build-apk-from-zip.yml"
+  workflow_dispatch:
+
+jobs:
+  build-apk:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Unzip v5 source
+        run: unzip -q codebase-revival-updated-2026-11-30-v5.zip
+
+      - name: Setup Bun
+        uses: oven-sh/setup-bun@v2
+        with:
+          bun-version: latest
+
+      - name: Install dependencies
+        working-directory: codebase-revival-main
+        run: bun install
+
+      - name: Build web app
+        working-directory: codebase-revival-main
+        run: bun run build
+
+      - name: Capacitor sync
+        working-directory: codebase-revival-main
+        run: npx cap sync
+
+      - name: Setup JDK 17
+        uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: "17"
+
+      - name: Setup Android SDK
+        uses: android-actions/setup-android@v3
+
+      - name: Install Android API 36 platform + build-tools
+        run: |
+          sdkmanager "platform-tools" "platforms;android-36" "build-tools;36.0.0"
+
+      - name: Build debug APK
+        working-directory: codebase-revival-main/android
+        run: |
+          chmod +x gradlew
+          ./gradlew assembleDebug --stacktrace
+
+      - name: Upload debug APK
+        uses: actions/upload-artifact@v4
+        with:
+          name: smfta-ai-pro-debug-apk
+          path: codebase-revival-main/android/app/build/outputs/apk/debug/app-debug.apk
+          if-no-files-found: error
+          retention-days: 30

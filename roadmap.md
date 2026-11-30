@@ -1,0 +1,13 @@
+# Platform update
+- [x] Rebuild Settings with focused sections and working response, history and provider limits
+- [x] Verify redesigned Settings on desktop/mobile and after reload
+- [x] Verify real chat uses saved response controls and expose custom/local connection fields
+- [x] Fix custom-provider selection, exact-model routing and context limits
+- [ ] Verify live Mercury replies — saved credential rejected with HTTP 401; replacement required
+- [x] Remove app login/registration without exposing private records
+- [x] Remove website live previews; retain code editing and export
+- [x] Simplify home and settings
+- [x] Short, relevant responses
+- [x] Automated provider, settings persistence and long-code parsing tests
+- [x] Desktop saved-provider and simulated 300-line code chat verification
+- [ ] Live tests of other custom providers — valid provider credentials required
