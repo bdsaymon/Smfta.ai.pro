@@ -42,7 +42,6 @@ import {
   Volume2,
   ThumbsUp,
   ThumbsDown,
-  Eye,
   EyeOff,
   Brain,
   Clapperboard,
@@ -58,10 +57,10 @@ const StaggeredMenuIcon: React.FC<{ className?: string }> = ({ className = 'w-5 
   </svg>
 );
 
-const SunburstMarkIcon: React.FC<{ className?: string }> = ({ className = 'w-11 h-11' }) => (
-  <svg viewBox="0 0 48 48" fill="none" className={className} aria-hidden="true">
-    <rect x="3" y="3" width="42" height="42" rx="12" fill="var(--primary)" />
-    <path d="M27.5 10 L17 27 h6.5 L20.5 38 L31 21 h-6.5 Z" fill="#ffffff" />
+const TerracottaLogoIcon: React.FC<{ className?: string }> = ({ className = 'w-5 h-5' }) => (
+  <svg viewBox="0 0 24 24" fill="none" className={className} aria-hidden="true">
+    <rect x="2" y="2" width="20" height="20" rx="6" fill="#d97757" stroke="var(--primary)" strokeWidth="1.5" />
+    <path d="M7 8 L10 14 L17 8" stroke="#ffffff" strokeWidth="2.5" strokeLinecap="round" strokeLinejoin="round" />
   </svg>
 );
 import {
@@ -6582,89 +6581,26 @@ export default function App() {
                   data-testid="app-header-brand"
                   className="inline-flex items-center gap-1.5 min-w-0"
                 >
-                  <SunburstMarkIcon className="w-5 h-5 shrink-0" />
+                  <TerracottaLogoIcon className="w-5 h-5 shrink-0" />
                   <span className="font-editorial-serif text-[16px] sm:text-[17px] font-semibold tracking-tight text-[var(--ink)] truncate">
                     SMFTA AI Pro
                   </span>
                 </div>
-
-                {/* Active Project Selector Pill (Section ঘ: Projects) */}
-                {(settings.projects || []).length > 0 && (
-                  <select
-                    data-testid="active-project-selector"
-                    value={activeChat.projectId || ''}
-                    onChange={(e) => {
-                      const nextProjId = e.target.value || undefined;
-                      setChats((prev) =>
-                        prev.map((c) =>
-                          c.id === activeChat.id
-                            ? { ...c, projectId: nextProjId }
-                            : c
-                        )
-                      );
-                    }}
-                    className="max-w-[130px] sm:max-w-[180px] px-2.5 py-1 rounded-full bg-[var(--surface-2)] border border-[var(--border)] text-[11px] font-medium text-[var(--ink)] outline-none cursor-pointer truncate"
-                    title="এই চ্যাটের প্রজেক্ট নির্বাচন করুন"
-                  >
-                    <option value="">প্রজেক্ট ছাড়া চ্যাট</option>
-                    {(settings.projects || []).map((proj) => (
-                      <option key={proj.id} value={proj.id}>
-                        📁 {proj.name}
-                      </option>
-                    ))}
-                  </select>
-                )}
-
-                {activeChat.incognito && (
-                  <span
-                    data-testid="incognito-active-badge"
-                    className="inline-flex items-center gap-1 px-2.5 py-0.5 rounded-full bg-amber-500/15 border border-amber-500/30 text-amber-300 text-[11px] font-semibold shrink-0"
-                    title="Incognito চ্যাট চালু আছে — কোনো মেমোরি বা হিস্ট্রি সেভ হবে না"
-                  >
-                    <EyeOff className="w-3 h-3" />
-                    <span className="hidden xs:inline">Incognito</span>
-                  </span>
-                )}
               </div>
 
-              <div className="relative flex items-center gap-1.5">
-                <div className="ref-pill-group">
-                  {(latestChatArtifact || activeArtifact) && (
-                    <button
-                      type="button"
-                      data-testid="header-live-preview-toggle"
-                      onClick={() => {
-                        if (activeArtifact) {
-                          setActiveArtifact(null);
-                        } else if (latestChatArtifact) {
-                          setActiveArtifact(latestChatArtifact);
-                        }
-                      }}
-                      className={`ref-pill-icon-btn ${
-                        activeArtifact ? 'text-[var(--primary)]' : ''
-                      }`}
-                      aria-label="Toggle side-by-side live preview"
-                      title={
-                        activeArtifact
-                          ? 'পাশাপাশি লাইভ প্রিভিউ বন্ধ করুন'
-                          : 'পাশাপাশি লাইভ প্রিভিউ খুলুন (Live Preview)'
-                      }
-                    >
-                      <Eye className="w-[16px] h-[16px]" />
-                    </button>
-                  )}
-                  <button
-                    type="button"
-                    data-testid="header-menu-btn"
-                    onClick={() => setHeaderMenuOpen((v) => !v)}
-                    className="ref-pill-icon-btn"
-                    aria-label="Options & Settings"
-                    aria-expanded={headerMenuOpen}
-                    title="Options & Settings"
-                  >
-                    <MoreHorizontal className="w-[17px] h-[17px]" />
-                  </button>
-                </div>
+              <div className="relative flex items-center gap-1.5 shrink-0">
+                <button
+                  type="button"
+                  data-testid="header-menu-btn"
+                  onClick={() => setHeaderMenuOpen((v) => !v)}
+                  className="ref-pill-icon-btn"
+                  aria-label="Options & Settings"
+                  aria-expanded={headerMenuOpen}
+                  title="Options & Settings"
+                >
+                  <MoreHorizontal className="w-[17px] h-[17px]" />
+                </button>
+              </div>
 
                 {headerMenuOpen && (
                   <>
@@ -6685,13 +6621,15 @@ export default function App() {
                         }}
                         className="w-full text-left px-3 py-2 rounded-xl flex items-center gap-2 text-[var(--ink)] hover:bg-[var(--surface-2)] cursor-pointer transition-colors font-medium"
                       >
-                        <KeyRound className="w-3.5 h-3.5 text-[var(--primary)]" />
-                        <span className="truncate">
-                          {profile?.name?.trim()
-                            ? `${profile.name.trim()} (নাম ও পাসওয়ার্ড)`
-                            : 'নাম ও পাসওয়ার্ড সেটআপ'}
-                        </span>
-                      </button>
+                                                <div className="w-7 h-7 rounded-full bg-[var(--primary)]/20 flex-shrink-0 flex items-center justify-center overflow-hidden border border-[var(--primary)]/30">
+                          <img
+                            src={`https://ui-avatars.com/api/?name=SAYMON+HASAN&background=d97757&color=ffffff&size=128&bold=true`}
+                            alt="SAYMON HASAN"
+                            className="w-full h-full object-cover"
+                          />
+                        </div>
+                        <span className="truncate font-medium">SAYMON HASAN</span>
+                        <span className="text-[10px] ml-auto shrink-0 text-[var(--ink-dim)]">নাম ও পাসওয়ার্ড</span>
 
                       <button
                         type="button"
@@ -6732,9 +6670,6 @@ export default function App() {
                         <span>Video Studio</span>
                       </button>
 
-                      <div className="my-1 border-t border-[var(--border)]" />
-
-
                       <button
                         type="button"
                         data-testid="header-menu-incognito"
@@ -6758,10 +6693,7 @@ export default function App() {
                       >
                         <EyeOff className="w-3.5 h-3.5 text-amber-400" />
                         <span>
-                          {activeChat.incognito
-                            ? 'Incognito বন্ধ করুন'
-                            : 'Incognito চ্যাট'}
-                        </span>
+                          <span>Incognito চ্যাট</span>
                       </button>
 
                       <button
