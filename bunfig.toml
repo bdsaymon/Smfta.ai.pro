@@ -1,0 +1,3 @@
+[install]
+# Bound concurrent registry sockets so container cold-boot installs never stall on SYN-SENT
+networkConcurrency = 8
